@@ -1,0 +1,52 @@
+version: '3.5'
+services:
+  nginx:
+    image: nginx:latest
+    volumes:
+      - ./volumes/etc/nginx/nginx.conf:/etc/nginx/nginx.conf:ro #Конфигурация nginx.
+      - ./volumes/etc/nginx/sites-enabled:/etc/nginx/sites-enabled:ro #Конфигурация площадок.
+      - .:/var/www/c_project.loc #Домашняя директория
+    ports:
+      - "8081:80"
+    links:
+      - php
+    networks:
+      - backend
+    restart: always
+    depends_on:
+      - php
+
+  php:
+    build: ./volumes/build/php-fpm8.1
+    ports:
+      - "9000:9010"
+    volumes:
+      - ./volumes/etc/php-fpm8.1/php.ini:/usr/local/etc/php/conf.d/php.ini:ro #Конфигурация php для php-fpm
+      - /var/log/php:/var/log/php #log файлы
+      - .:/var/www/c_project.loc #Домашняя директория
+    cap_add:
+      - SYS_NICE
+      - DAC_READ_SEARCH
+    networks:
+      - backend
+    restart: always
+
+  mysql:
+    image: mysql:8
+    ports:
+      - "3310:3306"
+    volumes:
+      - ./mysqldata:/var/lib/mysql #Директория БД.
+      - /var/log/mysql:/var/log/mysql #log файл
+    environment:
+      MYSQL_DATABASE: ecogost_db
+      MYSQL_ROOT_PASSWORD: qwerty
+      MYSQL_PASSWORD: qwertyQIdxv7
+      MYSQL_USER: ecogost_admin
+    restart: always
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
