@@ -87,6 +87,7 @@ vendor/
 writable/session/
 writable/uploads/
 mysqldata/
+public/img/
 
 #-------------------------
 # IDE / Development Files
