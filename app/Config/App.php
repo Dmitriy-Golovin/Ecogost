@@ -24,7 +24,7 @@ class App extends BaseConfig
      *
      * @var string
      */
-    public $baseURL = 'http://localhost:8081/';
+    public $baseURL = 'http://localhost:8081';
 
     /**
      * --------------------------------------------------------------------------
@@ -297,7 +297,7 @@ class App extends BaseConfig
      *
      * @deprecated use Config\Cookie::$httponly property instead.
      */
-    public $cookieHTTPOnly = true;
+    public $cookieHTTPOnly = false;
 
     /**
      * --------------------------------------------------------------------------
@@ -463,4 +463,6 @@ class App extends BaseConfig
      * @var bool
      */
     public $CSPEnabled = false;
+
+    public $mainOffsetSeconds = 10800;
 }

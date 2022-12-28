@@ -16,12 +16,11 @@ if (is_file(SYSTEMPATH . 'Config/Routes.php')) {
  * Router Setup
  * --------------------------------------------------------------------
  */
-$routes->setDefaultNamespace('App\Controllers\front');
-$routes->setDefaultController('HomeController');
+$routes->setDefaultNamespace('');
+$routes->setDefaultController('');
 $routes->setDefaultMethod('index');
-$routes->setTranslateURIDashes(false);
+$routes->setTranslateURIDashes(true);
 $routes->set404Override();
-$routes->setAutoRoute(true);
 // The Auto Routing (Legacy) is very dangerous. It is easy to create vulnerable apps
 // where controller filters or CSRF protection are bypassed.
 // If you don't want to define all routes, please use the Auto Routing (Improved).
@@ -37,9 +36,24 @@ $routes->setAutoRoute(true);
 // We get a performance increase by specifying the default
 // route since we don't have to scan directories.
 
-$routes->group('/', ['namespace' => 'App\Controllers\front'], static function ($routes) {
+$routes->group('', ['namespace' => 'App\Controllers\front'], static function ($routes) {
     $routes->get('/', 'HomeController::index');
-    $routes->get('/qqq', 'HomeController::qqq');
+    $routes->match(['get', 'post'], '/login', 'HomeController::login');
+    $routes->get('/logout', 'HomeController::logout');
+
+    // get file
+
+    $routes->get('/openFile/img/(:segment)', 'OpenFileController::getImage/$1');
+});
+
+$routes->group('/admin', ['namespace' => 'App\Controllers\back'], static function ($routes) {
+    $routes->get('/', 'HomeController::index');
+    $routes->get('users', 'UserController::index');
+    $routes->get('users/details/(:num)', 'UserController::details/$1');
+    $routes->match(['get', 'post'], 'users/create', 'UserController::create');
+    $routes->match(['get', 'post'], 'users/edit/(:num)', 'UserController::edit/$1');
+    $routes->get('users/delete/(:num)', 'UserController::delete/$1');
+    $routes->get('users/restore/(:num)', 'UserController::restore/$1');
 });
 
 /*

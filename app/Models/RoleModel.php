@@ -48,4 +48,17 @@ class RoleModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+    public static function table()
+	{
+		return 'role';
+	}
+
+    public static function getRoleLabels()
+    {
+        return [
+            self::ROLE_USER => self::ROLE_USER_LABEL,
+            self::ROLE_ADMIN => self::ROLE_ADMIN_LABEL,
+        ];
+    }
 }

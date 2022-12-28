@@ -1,7 +1,9 @@
 <?php
 
 namespace App\Controllers\front;
-use App\Models\RoleModel;
+
+use App\Forms\Auth\LoginForm;
+use App\Libraries\Auth\AuthComponent;
 
 class HomeController extends BaseFrontController
 {
@@ -11,7 +13,37 @@ class HomeController extends BaseFrontController
     }
 
     public function login()
-    {
-        echo 777;
+	{
+		if (!is_null(AuthComponent::getUser($this->request))) {
+			return redirect()->to('/');
+		}
+
+        $model = new LoginForm();
+		$data = [
+			'title' => 'Авторизация',
+			'model' => $model,
+		];
+
+		if ($this->request->getMethod() === 'post') {
+			$model->fill($this->request->getPost());
+			
+			if ($model->validate() && $model->login()) {
+                $modelResult = $model->getResult();
+
+				return AuthComponent::activate($modelResult['token']);
+			}
+		}
+
+		return view('front/auth/login', $data);
     }
+
+	public function logout() {
+		$token = $this->request->getCookie('sta');
+		
+		if (is_null($token)) {
+			return redirect()->to('/');
+		}
+
+		return AuthComponent::destroyToken($token);
+	}
 }

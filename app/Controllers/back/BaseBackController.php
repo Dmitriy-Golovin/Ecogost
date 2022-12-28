@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers\front;
+namespace App\Controllers\back;
 
 use CodeIgniter\Controller;
 use CodeIgniter\HTTP\CLIRequest;
@@ -35,7 +35,10 @@ abstract class BaseBackController extends Controller
      *
      * @var array
      */
-    protected $helpers = [];
+    protected $helpers = ['html'];
+
+    protected $requestData;
+    protected $paramsData;
 
     /**
      * Constructor.
@@ -44,6 +47,9 @@ abstract class BaseBackController extends Controller
     {
         // Do Not Edit This Line
         parent::initController($request, $response, $logger);
+
+        $this->requestData = $request->data;
+        $this->paramsData = $request->paramsData;
 
         // Preload any models, libraries, etc, here.
 

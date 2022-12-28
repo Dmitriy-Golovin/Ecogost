@@ -42,4 +42,9 @@ class UserRoleModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+    public static function table()
+	{
+		return 'user_role';
+	}
 }

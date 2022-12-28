@@ -1,6 +1,6 @@
 <?php
 
-namespace Common\Forms;
+namespace App\Forms;
 
 use CodeIgniter\Validation\ValidationInterface;
 use CodeIgniter\View\RendererInterface;
