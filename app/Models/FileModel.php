@@ -10,12 +10,12 @@ class FileModel extends Model
 
 	const TYPE_IMAGE_URL_LABEL = 'img';
 	
-	const PUBLIC_STATUS = 1;
-	const PRIVATE_STATUS = 2;
+	const IMPORTANCE_TYPE_MAIN = 1;
+	const IMPORTANCE_TYPE_SECONDARY = 2;
 
 	const RELATED_ITEM_USER = 'user';
-	const RELATED_ITEM_HOLIDAY = 'category';
-	const RELATED_ITEM_ARTICLE_SECTION = 'product';
+	const RELATED_ITEM_CATEGORY = 'category';
+	const RELATED_ITEM_PRODUCT = 'product';
 
 	const MIME_JPEG = 'image/jpeg';
 	const MIME_PNG = 'image/png';

@@ -68,11 +68,11 @@ class UserController extends BaseBackController
     {
         $session = \Config\Services::session();
         $model = new UserSaveForm();
-        $model->scenario = $model::SCENARIO_UPDATE;
+        $model->scenario = $model::SCENARIO_EDIT;
         $userModel = new UserModel();
         $user = $userModel->getUserData($id);
         $model->fill((array)$user);
-        
+
         if ($this->request->getMethod() == 'post') {
             $model->fill($this->paramsData);
 

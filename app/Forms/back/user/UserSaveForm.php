@@ -10,7 +10,7 @@ use App\Models\UserRoleModel;
 class UserSaveForm extends BaseForm
 {
     const SCENARIO_CREATE = 'create';
-    const SCENARIO_UPDATE = 'update';
+    const SCENARIO_EDIT = 'edit';
 
     public $labels;
 
@@ -53,7 +53,7 @@ class UserSaveForm extends BaseForm
             $userData['password_hash'] = password_hash($this->password, PASSWORD_DEFAULT);
         }
 
-        if ($this->scenario === self::SCENARIO_UPDATE) {
+        if ($this->scenario === self::SCENARIO_EDIT) {
             $userData['user_id'] = $this->user_id;
 
             if (!empty($this->password)) {
@@ -95,7 +95,7 @@ class UserSaveForm extends BaseForm
             'role_id' => $role->role_id,
         ];
 
-        if ($this->scenario === self::SCENARIO_UPDATE) {
+        if ($this->scenario === self::SCENARIO_EDIT) {
             $existUserRole = $userRoleModel
                 ->where('user_id', $this->user_id)
                 ->first();

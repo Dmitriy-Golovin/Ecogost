@@ -26,6 +26,10 @@ class CreateCategoryTable extends Migration
             'description' => [
 				'type' => 'TEXT',
 			],
+			'status' => [
+				'type' => 'TINYINT',
+				'cinstraint' => 1,
+			],
 			'created_at' => [
 				'type' => 'INT',
 				'constraint' => 11,
@@ -42,7 +46,7 @@ class CreateCategoryTable extends Migration
 		]);
 
 		$this->forge->addKey('category_id', true);
-        $this->forge->addForeignKey('parent_id', 'category', 'category_id');
+        $this->forge->addForeignKey('parent_id', 'category', 'category_id', 'set null', 'set null');
 		$this->forge->createTable('category');
     }
 

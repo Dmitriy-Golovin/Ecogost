@@ -17,6 +17,7 @@ helper('html');
 		<link rel="shortcut icon" href="<?= getenv('app.baseURL') ?>/favicon.ico" type="image/x-icon">
 		<?= link_tag('css/back_main.css', 'stylesheet', 'text/css'); ?>
 		<?= $this->renderSection('style') ?>
+		<?= $this->renderSection('additional') ?>
 	</head>
 	<body>
 		<div id="main_wrapper">

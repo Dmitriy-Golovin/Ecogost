@@ -40,6 +40,7 @@ $routes->group('', ['namespace' => 'App\Controllers\front'], static function ($r
     $routes->get('/', 'HomeController::index');
     $routes->match(['get', 'post'], '/login', 'HomeController::login');
     $routes->get('/logout', 'HomeController::logout');
+    $routes->get('/cs', 'HomeController::cs');
 
     // get file
 
@@ -48,12 +49,33 @@ $routes->group('', ['namespace' => 'App\Controllers\front'], static function ($r
 
 $routes->group('/admin', ['namespace' => 'App\Controllers\back'], static function ($routes) {
     $routes->get('/', 'HomeController::index');
+
+    // users
+
     $routes->get('users', 'UserController::index');
     $routes->get('users/details/(:num)', 'UserController::details/$1');
     $routes->match(['get', 'post'], 'users/create', 'UserController::create');
     $routes->match(['get', 'post'], 'users/edit/(:num)', 'UserController::edit/$1');
     $routes->get('users/delete/(:num)', 'UserController::delete/$1');
     $routes->get('users/restore/(:num)', 'UserController::restore/$1');
+
+    // categories
+
+    $routes->get('categories', 'CategoryController::index');
+    $routes->get('categories/details/(:num)', 'CategoryController::details/$1');
+    $routes->match(['get', 'post'], 'categories/create', 'CategoryController::create');
+    $routes->match(['get', 'post'], 'categories/edit/(:num)', 'CategoryController::edit/$1');
+    $routes->get('categories/delete/(:num)', 'CategoryController::delete/$1');
+
+    // products
+
+    $routes->get('products', 'ProductController::index');
+    $routes->get('products/details/(:num)', 'ProductController::details/$1');
+    $routes->match(['get', 'post'], 'products/create', 'ProductController::create');
+    $routes->match(['get', 'post'], 'products/edit/(:num)', 'ProductController::edit/$1');
+    $routes->get('products/delete/(:num)', 'ProductController::delete/$1');
+    $routes->post('products/upload-secondary-file/(:num)', 'ProductController::uploadSecondaryFileList/$1');
+    $routes->post('products/delete-secondary-file', 'ProductController::deleteSecondaryFile');
 });
 
 /*

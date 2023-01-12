@@ -35,7 +35,7 @@ abstract class BaseBackController extends Controller
      *
      * @var array
      */
-    protected $helpers = ['html'];
+    protected $helpers = ['html', 'arraySelf'];
 
     protected $requestData;
     protected $paramsData;

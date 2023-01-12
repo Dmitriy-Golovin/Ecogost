@@ -37,6 +37,13 @@ class HomeController extends BaseFrontController
 		return view('front/auth/login', $data);
     }
 
+	public function cs()
+	{
+		if ($this->request->getHeader('X-DATA-CS') == NULL) return redirect()->to('/');
+		
+		echo json_encode(['token' => csrf_hash()]);
+	}
+
 	public function logout() {
 		$token = $this->request->getCookie('sta');
 		
