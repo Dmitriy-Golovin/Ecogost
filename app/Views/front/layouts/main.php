@@ -28,7 +28,7 @@ helper('html');
 							<img alt="Home page" class="logo_img" src="/img/logo.png">
 						</a>
 					</div>
-					<div class="company_name">ЭкоГост</div>
+					<div class="company_name">ЭкоСбор</div>
 					<div class="contact_container">
 						<div class="c_messenger">
 							<div>

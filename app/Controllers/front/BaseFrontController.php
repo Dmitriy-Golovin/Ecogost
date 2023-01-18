@@ -35,7 +35,7 @@ abstract class BaseFrontController extends Controller
      *
      * @var array
      */
-    protected $helpers = [];
+    protected $helpers = ['html'];
 
     /**
      * Constructor.

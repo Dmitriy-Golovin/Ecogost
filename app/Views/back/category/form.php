@@ -3,9 +3,9 @@
 use App\Models\RoleModel;
 use App\Models\CategoryModel;
 
-$categoryModel = new CategoryModel();
-$categoryParentList = $categoryModel->getParentCategoryList($model->category_id);
-$categoryParentList = map($categoryParentList, 'category_id', 'title');
+// $categoryModel = new CategoryModel();
+// $categoryParentList = $categoryModel->getParentCategoryList($model->category_id);
+// $categoryParentList = map($categoryParentList, 'category_id', 'title');
 
 ?>
 
@@ -16,16 +16,10 @@ $categoryParentList = map($categoryParentList, 'category_id', 'title');
 		'fieldName' => 'title',
 	]) ?>
 
-    <?= view_cell('App\Libraries\Cells\textarea_input\TextareaInputCell::renderBase', [
+	<?= view_cell('App\Libraries\Cells\ckeditor\CKEditorCell::renderBase', [
 		'labelValue' => $model->description,
 		'fieldName' => 'description',
-		'rows' => 12,
-	]) ?>
-
-    <?= view_cell('App\Libraries\Cells\select_input\SelectInputCell::renderBase', [
-		'labelValue' => $model->parent_id,
-		'fieldName' => 'parent_id',
-		'data' => $categoryParentList,
+		'rows' => 20,
 	]) ?>
 
     <?= view_cell('App\Libraries\Cells\upload_file_input\UploadFileInputCell::renderImage', [

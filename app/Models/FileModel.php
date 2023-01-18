@@ -17,6 +17,10 @@ class FileModel extends Model
 	const RELATED_ITEM_CATEGORY = 'category';
 	const RELATED_ITEM_PRODUCT = 'product';
 
+	const RELATED_ITEM_USER_LABEL = 'пользователь';
+	const RELATED_ITEM_CATEGORY_LABEL = 'категория';
+	const RELATED_ITEM_PRODUCT_LABEL = 'товар';
+
 	const MIME_JPEG = 'image/jpeg';
 	const MIME_PNG = 'image/png';
 
@@ -68,9 +72,29 @@ class FileModel extends Model
 		return 'file';
 	}
 
+	public static function getLabels()
+    {
+        return [
+            'file_id' => 'ID',
+            'related_item' => 'Сущность',
+            'title' => 'Название',
+            'file' => 'Изображение',
+            'created_at' => 'Дата создания',
+        ];
+    }
+
     public static function typeLabel() {
 		return [
 			self::TYPE_IMAGE => self::TYPE_IMAGE_URL_LABEL,
+		];
+	}
+
+	public static function getRalatedItemLabels()
+	{
+		return [
+			self::RELATED_ITEM_USER => self::RELATED_ITEM_USER_LABEL,
+			self::RELATED_ITEM_CATEGORY => self::RELATED_ITEM_CATEGORY_LABEL,
+			self::RELATED_ITEM_PRODUCT => self::RELATED_ITEM_PRODUCT_LABEL,
 		];
 	}
 

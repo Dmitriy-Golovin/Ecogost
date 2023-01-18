@@ -4,12 +4,24 @@ namespace App\Controllers\front;
 
 use App\Forms\Auth\LoginForm;
 use App\Libraries\Auth\AuthComponent;
+use App\Models\CategoryModel;
+use App\Models\ImageSliderModel;
 
 class HomeController extends BaseFrontController
 {
     public function index()
     {
-        return view('front/welcome_message');
+		$imageSliderModel = new ImageSliderModel();
+		$sliderImageList = $imageSliderModel->getImageByType(ImageSliderModel::TYPE_MAIN_PAGE);
+		$categoryListData = CategoryModel::getCategoryListData();
+
+		$data = [
+			'title' => 'ЭкоСбор - Натуральные продукты, подаренные самой Природой',
+			'sliderImageList' => $sliderImageList,
+			'categoryListData' => $categoryListData,
+		];
+		
+        return view('front/home/index', $data);
     }
 
     public function login()

@@ -13,4 +13,9 @@ class SelectInputCell
 	{
 		return view('App\Libraries\Cells\select_input\Views\select_filter', $params);
 	}
+
+	public function renderFilterString(array $params)
+	{
+		return view('App\Libraries\Cells\select_input\Views\select_filter_string', $params);
+	}
 }

@@ -80,6 +80,12 @@ helper('html');
 
 							<?php endif ?>
                         </li>
+						<li class="menu_main_item menu_item_exist_submenu <?= (in_array($activeItem, ['slider-main']) ) ? ' menu_item_active' : '' ?>" data-active_submenu="0">
+							Слайдер изображений
+							<ul class="menu_item_submenu_container">
+								<li class="active_burger_submenu"><a href="/admin/slider-main">Главная страница</a></li>
+							</ul>
+						</li>
                         <li class="menu_main_item menu_main_burger not_active">
                             <img src="/img/icon_burger_menu_light.png">
                             <ul class="menu_burger_vertical not_active not_opacity"></ul>

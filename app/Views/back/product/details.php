@@ -15,6 +15,22 @@ $actions[] = [
 	'cssClass' => 'edit_entity_button',
 ];
 
+if ((int)$result->status === ProductModel::STATUS_ACTIVE) {
+    $actions[] = [
+        'label' => 'Скрыть',
+        'url' => '/admin/products/hide/' . $result->product_id,
+        'cssClass' => 'block_entity_button',
+    ];
+}
+
+if ((int)$result->status === ProductModel::STATUS_DISABLED) {
+    $actions[] = [
+        'label' => 'Активировать',
+        'url' => '/admin/products/activate/' . $result->product_id,
+        'cssClass' => 'create_entity_button',
+    ];
+}
+
 $actions[] = [
     'label' => 'Удалить',
     'cssClass' => 'delete_entity_button',

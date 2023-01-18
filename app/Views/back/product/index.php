@@ -88,14 +88,14 @@ $subCategoryList = map($categoryModel->getSubCategoryList(), 'category_id', 'tit
             'label' => 'buttonActions',
             'style' => 'max-width: 30px',
             'value' => function ($item) {
-                $viewButton = anchor('admin/categories/details/' . $item->category_id, img([
+                $viewButton = anchor('admin/products/details/' . $item->product_id, img([
                         'src' => '/img/eye_icon.png',
                         'class' => 'button_cell_icon'
                     ]), [
                     'class' => 'button_anchor',
                 ]);
 
-                $editButton = anchor('admin/categories/edit/' . $item->category_id, img([
+                $editButton = anchor('admin/products/edit/' . $item->product_id, img([
                         'src' => '/img/pencil_icon.png',
                         'class' => 'button_cell_icon'
                     ]), [

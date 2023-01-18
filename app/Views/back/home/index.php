@@ -16,6 +16,12 @@
                     <div>всего: <?= $categoryCount ?></div>
                 </div>
             </div>
+            <div class="list_item">
+                <div class="list_item_title">Товары</div>
+                <div class="data_container">
+                    <div>всего: <?= $productCount ?></div>
+                </div>
+            </div>
         </div>
     </div>
     

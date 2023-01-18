@@ -4,8 +4,8 @@ use App\Models\ProductParameterModel;
 use App\Models\CategoryModel;
 
 $categoryModel = new CategoryModel();
-$subCategoryList = $categoryModel->getSubCategoryList();
-$subCategoryList = map($subCategoryList, 'category_id', 'title');
+$categoryList = $categoryModel->getCategoryList();
+$categoryList = map($categoryList, 'category_id', 'title');
 
 ?>
 
@@ -19,13 +19,13 @@ $subCategoryList = map($subCategoryList, 'category_id', 'title');
     <?= view_cell('App\Libraries\Cells\ckeditor\CKEditorCell::renderBase', [
 		'labelValue' => $model->description,
 		'fieldName' => 'description',
-		'rows' => 12,
+		'rows' => 20,
 	]) ?>
 
     <?= view_cell('App\Libraries\Cells\select_input\SelectInputCell::renderBase', [
 		'labelValue' => $model->category_id,
 		'fieldName' => 'category_id',
-		'data' => $subCategoryList,
+		'data' => $categoryList,
 	]) ?>
 
     <?= view_cell('App\Libraries\Cells\upload_file_input\UploadFileInputCell::renderImage', [

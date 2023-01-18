@@ -76,6 +76,15 @@ $routes->group('/admin', ['namespace' => 'App\Controllers\back'], static functio
     $routes->get('products/delete/(:num)', 'ProductController::delete/$1');
     $routes->post('products/upload-secondary-file/(:num)', 'ProductController::uploadSecondaryFileList/$1');
     $routes->post('products/delete-secondary-file', 'ProductController::deleteSecondaryFile');
+    $routes->get('products/hide/(:num)', 'ProductController::hide/$1');
+    $routes->get('products/activate/(:num)', 'ProductController::activate/$1');
+
+    // main page image slider
+
+    $routes->get('slider-main', 'MainPageSliderController::index');
+    $routes->get('slider-main/image-list', 'MainPageSliderController::imageList');
+    $routes->get('slider-main/add/(:num)', 'MainPageSliderController::add/$1');
+    $routes->get('slider-main/delete/(:num)', 'MainPageSliderController::delete/$1');
 });
 
 /*

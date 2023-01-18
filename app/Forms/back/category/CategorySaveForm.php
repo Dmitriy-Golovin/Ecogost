@@ -16,7 +16,7 @@ class CategorySaveForm extends BaseForm
     public $category_id;
     public $title;
     public $description;
-    public $parent_id;
+    // public $parent_id;
     public $file;
     public $delete_file;
     public $fileUrl;
@@ -26,7 +26,7 @@ class CategorySaveForm extends BaseForm
         'category_id' => 'permit_empty|integer',
         'title' => 'required|string',
         'description' => 'required|string',
-        'parent_id' => 'permit_empty|integer',
+        // 'parent_id' => 'permit_empty|integer',
         'file' => 'permit_empty|uploaded[file]|max_size[file,5000]|is_image[file]|ext_in[file,png,jpeg,jpg]|mime_in[file,image/png,image/jpg,image/jpeg]',
         'delete_file' => 'required|integer|in_list[0,1]',
     ];
@@ -60,19 +60,19 @@ class CategorySaveForm extends BaseForm
             $categoryData['category_id'] = $this->category_id;
         }
 
-        if (!empty($this->parent_id)) {
-            $parentCategory = $categoryModel
-                ->where('category_id', $this->parent_id)
-                ->where('parent_id', null)
-                ->first();
+        // if (!empty($this->parent_id)) {
+        //     $parentCategory = $categoryModel
+        //         ->where('category_id', $this->parent_id)
+        //         ->where('parent_id', null)
+        //         ->first();
 
-            if (empty($parentCategory)) {
-                $this->setError('', 'Неверный параметр parent_id');
-                return false;
-            }
+        //     if (empty($parentCategory)) {
+        //         $this->setError('', 'Неверный параметр parent_id');
+        //         return false;
+        //     }
 
-            $categoryData['parent_id'] = $this->parent_id;
-        }
+        //     $categoryData['parent_id'] = $this->parent_id;
+        // }
 
         $categoryModel->db->transBegin();
 

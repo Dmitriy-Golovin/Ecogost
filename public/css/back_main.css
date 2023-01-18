@@ -40,6 +40,7 @@ footer {
 
 #main_content {
     display: flex;
+    flex-direction: column;
     margin-top: 50px;
     flex-grow: 3;
     padding: 0 var(--padding-main-element);
@@ -81,6 +82,8 @@ footer {
 }
 
 .menu_main_item {
+    position: relative;
+    white-space: nowrap;
     list-style-type: none;
     color: var(--menu-item-color);
     font-size: 13pt;
@@ -366,6 +369,7 @@ footer {
 
 .bread_crumbs_container > li > a:hover {
 	border-bottom: 1px solid #0489B1;
+    text-decoration: none;
 }
 
 .bread_crumbs_container > li:not(:last-child):after {
@@ -871,6 +875,75 @@ form legend {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+}
+
+.menu_item_exist_submenu {
+	cursor: pointer;
+}
+
+.menu_burger > li > a, .menu_item_submenu_container > li > a {
+	width: 100%;
+    display: block;
+	color: #D8D8D8;
+}
+
+.menu_box_active {
+	transform:         scaleY(1) !important;
+	-webkit-transform: scaleY(1) !important;
+    -moz-transform:    scaleY(1) !important;
+    -ms-transform:     scaleY(1) !important;
+    -o-transform:      scaleY(1) !important;
+    z-index: 1;
+}
+
+.menu_item_submenu_container {
+	position: absolute;
+	max-width: 160px;
+	min-width: 130px;
+	text-align: left;
+	background: #746565;
+	border-radius: 3px;
+	margin-top: 1px;
+	padding: 0px;
+	top: 100%;
+	left: 10px;
+	transition: .3s;
+	opacity: 0;
+	transform:         scaleY(0);
+	-webkit-transform: scaleY(0);
+    -moz-transform:    scaleY(0);
+    -ms-transform:     scaleY(0);
+    -o-transform:      scaleY(0);
+	transform-origin: 50% top;
+	-webkit-transform-origin: 50% top;
+	-moz-transform-origin: 50% top;
+	-ms-transform-origin: 50% top;
+	-o-transform-origin: 50% top;
+}
+
+.active_burger_submenu {
+	position: relative;
+	display: block;
+	font: 12pt sans-serif;
+	width: calc(100% - 10px);
+	min-height: 20px;
+	padding: 5px 5px;
+	border-radius: 3px;
+	float: left;
+	color: #D8D8D8
+}
+
+.active_burger_submenu:hover {
+	color: #FFF;
+	background: #BC8F8F;
+}
+
+.opacity_active {
+	opacity: 1;
+}
+
+.bold_but_list {
+    max-height: 24px !important;
 }
 
 @media screen and (max-width: 750px) {

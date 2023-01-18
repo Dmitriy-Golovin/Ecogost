@@ -100,11 +100,11 @@ class ProductController extends BaseBackController
         ], $this->requestData));
     }
 
-    public function uploadSecondaryFileList($productId)
+    public function uploadSecondaryFileList($id)
     {
         $session = \Config\Services::session();
         $model = new ProductSaveSecondaryFileForm();
-        $this->paramsData['product_id'] = $productId;
+        $this->paramsData['product_id'] = $id;
         $model->fill($this->paramsData);
 
         if (!$model->validate() || !$model->save()) {
@@ -112,7 +112,7 @@ class ProductController extends BaseBackController
             $model->file_secondary = null;
         }
 
-        return redirect()->to('/admin/products/details/' . $productId);
+        return redirect()->to('/admin/products/details/' . $id);
     }
 
     public function deleteSecondaryFile()
@@ -137,6 +137,42 @@ class ProductController extends BaseBackController
 				'csrf' => csrf_hash()
 			]);
 		}
+    }
+
+    public function hide($id)
+    {
+        $productModel = new ProductModel();
+        $product = $productModel->find($id);
+
+        if (empty($product)) {
+            return redirect()->back()->with('redirectError', 'Товар с id ' . $id . ' не найден');
+        }
+
+        $product->status = ProductModel::STATUS_DISABLED;
+
+        if (!$productModel->save($product)) {
+            return redirect()->back()->with('redirectError', 'Не удалось скрыть товар');
+        }
+        
+        return redirect()->to('/admin/products/details/' . $id);
+    }
+
+    public function activate($id)
+    {
+        $productModel = new ProductModel();
+        $product = $productModel->find($id);
+
+        if (empty($product)) {
+            return redirect()->back()->with('redirectError', 'Товар с id ' . $id . ' не найден');
+        }
+
+        $product->status = ProductModel::STATUS_ACTIVE;
+
+        if (!$productModel->save($product)) {
+            return redirect()->back()->with('redirectError', 'Не удалось активировать товар');
+        }
+        
+        return redirect()->to('/admin/products/details/' . $id);
     }
 
     public function delete($id)

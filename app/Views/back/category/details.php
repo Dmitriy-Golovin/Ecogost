@@ -15,7 +15,6 @@ $actions[] = [
 
 $actions[] = [
     'label' => 'Удалить',
-    // 'url' => '/admin/categories/delete/' . $result->category_id,
     'cssClass' => 'delete_entity_button',
 ];
 
@@ -80,7 +79,6 @@ $actions[] = [
 						return CategoryModel::getTypeLabels()[$result->type];
 					},
 				],
-                'parent',
 				[
 					'label' => 'created_at',
 					'value' => function ($result) {

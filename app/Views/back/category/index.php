@@ -63,10 +63,10 @@ use App\Models\CategoryModel;
                 'data' => CategoryModel::getTypeLabels(),
             ]),
         ],
-        [
-            'label' => 'parent',
-            'style' => 'max-width: 200px',
-        ],
+        // [
+        //     'label' => 'parent',
+        //     'style' => 'max-width: 200px',
+        // ],
         [
             'label' => 'buttonActions',
             'style' => 'max-width: 30px',

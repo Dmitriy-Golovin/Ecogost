@@ -93,6 +93,41 @@ class CategoryModel extends Model
         ];
     }
 
+    public function getCategoryList()
+    {
+        $result = [];
+
+        $query = $this
+            ->get();
+
+        foreach ($query->getResultObject() as $item) {
+            $result[] = (array)$item;
+        }
+
+        return $result;
+    }
+
+    public static function getCategoryListData()
+    {
+        $model = model('App\Models\CategoryModel');
+        $result = [];
+        $query = $model
+            ->select($model::table() . '.*')
+            ->select('fileTable.file_id, fileTable.url, fileTable.type as fileType')
+            ->join(FileModel::table() . ' as fileTable', 'fileTable.item_id = ' . $model::table() . '.category_id
+                and fileTable.related_item = "' . FileModel::RELATED_ITEM_CATEGORY . '"
+                and fileTable.importance_type = ' . FileModel::IMPORTANCE_TYPE_MAIN)
+            ->where($model::table() . '.status', self::STATUS_ACTIVE)
+            ->get();
+
+        foreach ($query->getResultObject() as $item) {
+            $item->url = FileModel::preparePathToOpenFile($item->url, $item->fileType);
+            $result[] = $item;
+        }
+
+        return $result;
+    }
+
     public function getParentCategoryList(int $exceptionId = null): array
     {
         $result = [];
