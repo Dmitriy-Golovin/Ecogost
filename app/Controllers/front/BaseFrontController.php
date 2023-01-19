@@ -37,6 +37,9 @@ abstract class BaseFrontController extends Controller
      */
     protected $helpers = ['html'];
 
+    protected $requestData;
+    protected $paramsData;
+
     /**
      * Constructor.
      */
@@ -44,6 +47,9 @@ abstract class BaseFrontController extends Controller
     {
         // Do Not Edit This Line
         parent::initController($request, $response, $logger);
+
+        $this->requestData = $request->data;
+        $this->paramsData = $request->paramsData;
 
         // Preload any models, libraries, etc, here.
 

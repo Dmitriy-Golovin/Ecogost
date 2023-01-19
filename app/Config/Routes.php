@@ -36,11 +36,19 @@ $routes->setAutoRoute(true);
 // We get a performance increase by specifying the default
 // route since we don't have to scan directories.
 
-$routes->group('', ['namespace' => 'App\Controllers\front'], static function ($routes) {
-    $routes->get('/', 'HomeController::index');
-    $routes->match(['get', 'post'], '/login', 'HomeController::login');
-    $routes->get('/logout', 'HomeController::logout');
-    $routes->get('/cs', 'HomeController::cs');
+$routes->group('/', ['namespace' => 'App\Controllers\front'], static function ($routes) {
+    $routes->get('', 'HomeController::index');
+    $routes->match(['get', 'post'], 'login', 'HomeController::login');
+    $routes->get('logout', 'HomeController::logout');
+    $routes->get('cs', 'HomeController::cs');
+
+    // category
+
+    $routes->get('category/(:num)', 'CategoryController::index/$1');
+
+    // bulh purchase
+
+    $routes->match(['get', 'post'], 'bulk-purchase', 'BulkPurchaseController::index');
 
     // get file
 

@@ -124,6 +124,28 @@ class ProductModel extends Model
         return $product;
     }
 
+    public function getProductParameterList($product)
+    {
+        $productParameterModel = model('App\Models\ProductParameterModel');
+        $parameterQuery = $productParameterModel
+            ->where('product_id', $product->product_id)
+            ->get();
+
+        foreach ($parameterQuery->getResultObject() as $item) {
+            if ((int)$item->parameter === ProductParameterModel::PAREMETER_WEIGHT) {
+                $product->weight = $item->value;
+                $product->weight_measure = $item->measure_unit;
+            }
+
+            if ((int)$item->parameter === ProductParameterModel::PAREMETER_VOLUME) {
+                $product->volume = $item->value;
+                $product->volume_measure = $item->measure_unit;
+            }
+        }
+
+        return $product;
+    }
+
     public function getSecondaryFileList($id)
     {
         $result = [];

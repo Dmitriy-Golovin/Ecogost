@@ -21,7 +21,7 @@ class HomeController extends BaseFrontController
 			'categoryListData' => $categoryListData,
 		];
 		
-        return view('front/home/index', $data);
+        return view('front/home/index', array_merge($data, $this->requestData));
     }
 
     public function login()
@@ -46,7 +46,7 @@ class HomeController extends BaseFrontController
 			}
 		}
 
-		return view('front/auth/login', $data);
+		return view('front/auth/login', array_merge($data, $this->requestData));
     }
 
 	public function cs()

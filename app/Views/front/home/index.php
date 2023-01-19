@@ -7,7 +7,7 @@ use App\Models\FileModel;
 <?= $this->extend('front/layouts/main') ?>
 
 <?= $this->section('description') ?>
-    <meta name="description" content="Авторизация на сайте. Экогост". />
+    <meta name="description" content="<?= $title ?>". />
 <?= $this->endSection() ?>
 
 <?= $this->section('menu_nav') ?>
@@ -19,11 +19,11 @@ use App\Models\FileModel;
 <?= $this->section('content') ?>
 
     <div class="image_slider_main_page">
-        <div class="slider_container" style="--slider-transform-translate: 0">
+        <div class="slider_container">
 
             <?php foreach ($sliderImageList as $index => $image) : ?>
 
-                <div class="image_slider_container" data-status_image="<?= ((int)$index === 0) ? 1 : 0  ?>">
+                <div class="image_slider_container">
                     <img class="slider_image" src="<?= FileModel::preparePathToOpenFile($image->url, $image->fileType) ?>">
                     <div class="slider_image_title"><?= $image->title ?></div>
                 </div>
@@ -37,10 +37,12 @@ use App\Models\FileModel;
         <?php foreach ($categoryListData as $item) : ?>
 
             <div class="category_preview_item">
-                <div class="category_img_container">
-                    <img src="<?= $item->url ?>" alt="<?= $item->title ?>">
-                </div>
-                <p class="category_title"><?= $item->title ?></p>
+                <a href="/category/<?= $item->category_id ?>">
+                    <div class="category_img_container">
+                        <img src="<?= $item->url ?>" alt="<?= $item->title ?>">
+                    </div>
+                    <p class="category_title"><b><?= $item->title ?></b></p>
+                </a>
             </div>
 
         <?php endforeach ?>

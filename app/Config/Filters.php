@@ -24,6 +24,8 @@ class Filters extends BaseConfig
         'invalidchars'  => InvalidChars::class,
         'secureheaders' => SecureHeaders::class,
         'authadminfilter' => \App\Filters\AuthAdminFilter::class,
+        'frontfilter' => \App\Filters\FrontFilter::class,
+        'urifilter' => \App\Filters\UriFilter::class,
     ];
 
     /**
@@ -34,6 +36,8 @@ class Filters extends BaseConfig
      */
     public $globals = [
         'before' => [
+            'frontfilter' => ['except' => ['/cs', '/admin', '/admin/*']],
+            'urifilter',
             // 'honeypot',
             'csrf',
             // 'invalidchars',

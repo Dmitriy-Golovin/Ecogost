@@ -183,6 +183,28 @@ class CategoryModel extends Model
         return $category;
     }
 
+    public function getProductList($categoryId)
+    {
+        $productModel = model('App\Models\ProductModel');
+        $result = [];
+        $query = $productModel
+            ->select($productModel::table() . '.*')
+            ->select('fileTable.file_id, fileTable.url, fileTable.type as fileType')
+            ->join(FileModel::table() . ' as fileTable', 'fileTable.item_id = ' . $productModel::table() . '.product_id
+                and fileTable.related_item = "' . FileModel::RELATED_ITEM_PRODUCT . '" 
+                and fileTable.importance_type = ' . FileModel::IMPORTANCE_TYPE_MAIN)
+            ->where($productModel::table() . '.category_id', $categoryId)
+            ->get();
+
+        foreach ($query->getResultObject() as $item) {
+            $item = $productModel->getProductParameterList($item);
+            $item->url = FileModel::preparePathToOpenFile($item->url, $item->fileType);
+            $result[] = $item;
+        }
+
+        return $result;
+    }
+
     protected function deleteFilesOfEntity(array $data)
 	{
         $fileModel = new FileModel();

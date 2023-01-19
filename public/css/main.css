@@ -8,7 +8,7 @@
     --color-blue: #0040FF;
     --padding-main-element: 100px;
     --color-light-grey: #424242;
-    --slider-transform-translate: 0;
+    --slider-transform-translate: -100%;
 }
 
 body {
@@ -197,7 +197,7 @@ footer {
     padding: 0;
     background: var(--color-orange);
     transition: .3s;
-    height: 160px;
+    height: 200px;
     overflow: hidden;
     border-radius:  0 0 5px 5px;
 }
@@ -250,7 +250,7 @@ footer {
     color: var(--color-light-black);
 }
 
-.login_container fieldset {
+.login_container fieldset, #form_bulk_purchase fieldset {
     margin: 10px 0;
     border: 1px solid #0489B1;
     padding: 10px;
@@ -345,9 +345,22 @@ footer {
     display: flex;
     flex-wrap: nowrap;
     height: 100%;
-    transition: 1.5s;
-    transform: translate(var(--slider-transform-translate));
+    animation: slidein 6s 1.5s infinite;
 }
+
+@keyframes slidein {
+    0% {
+        transform: translate(0);
+    }
+  
+    20% {
+        transform: translate(var(--slider-transform-translate));
+    }
+
+    100% {
+        transform: translate(var(--slider-transform-translate));
+    }
+  }
 
 .image_slider_container {
     position: relative;
@@ -380,14 +393,14 @@ footer {
     transition: 0s !important;
 }
 
-.category_list_container {
+.category_list_container, .product_list_container {
     display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 	gap: 30px;
     margin: 30px 0 250px 0;
 }
 
-.category_preview_item {
+.category_preview_item, .product_preview_item {
     display: flex;
 	flex-direction: column;
 	border-radius: 3px;
@@ -398,27 +411,127 @@ footer {
 	transition: .4s;
 }
 
+.product_preview_item {
+    cursor: default;
+}
+
 .category_preview_item:hover {
 	transform: scale(1.05);
 }
 
-.category_img_container {
+.category_img_container, .product_img_container {
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	height: 200px;
 }
 
-.category_img_container img {
+.category_img_container img, .product_img_container img {
 	height: 100%;
 	width: 100%;
 	align-self: center;
     object-fit: cover;
 }
 
-.category_title {
-	padding: 5px;
+.category_title, .product_title, .product_parameter {
+	padding: 3px 5px;
     font-size: 14pt;
+    color: #000;
+    margin: 0;
+}
+
+.entity_description {
+    border-radius: 5px;
+    box-shadow: 0 0 5px 1px rgb(0 0 0 / 50%);
+    padding: 0 10px;
+    background: #fff;
+    font-size: 14pt;
+    margin-bottom: 15px;
+}
+
+.entity_description p {
+    margin: 12px 0;
+}
+
+.entity_description ul {
+    margin: 12px 0;
+}
+
+.item_preview_but_container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: auto 5px 5px 5px;
+    padding-top: 5px;
+    font-size: 14pt;
+    border-top: 1px solid var(--color-light-grey);
+}
+
+.more_info_but {
+    color: #000;
+    opacity: 0.7;
+    border-radius: 3px;
+    padding: 3px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.more_info_but:hover {
+    box-shadow: 0 0 5px 1px rgb(0 0 0 / 50%);
+    opacity: 1;
+}
+
+.buy_but, .button_submit {
+    color: #fff;
+    background: var(--color-light-green);
+    padding: 3px;
+    border-radius: 3px;
+    transition: .2s;
+}
+
+.buy_but:hover, .button_submit:hover {
+    background: var(--color-green);
+}
+
+.flash_success {
+    margin: 20px 0;
+    color: #fff;
+    padding: 5px;
+    border-radius: 3px;
+    background: var(--color-light-green);
+    font-size: 20pt;
+}
+
+.bulk_purchase_container {
+    margin: 15px 0
+}
+
+#form_bulk_purchase label {
+    display: block;
+    font-size: 14pt;;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#form_bulk_purchase input:not(.button_submit) {
+    display: block;
+    height: 35px;
+    width: 100%;
+    border: 1px solid #A9A9A9;
+    border-radius: 3px;
+    font: 14pt sans-serif;
+    outline: none;
+    padding: 0px 5px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+.button_submit {
+    outline: none;
+    border: none;
+    font-size: 14pt;
+    cursor: pointer;
+    margin-top: 10px;
 }
 
 @media screen and (max-width: 900px) {
@@ -451,7 +564,7 @@ footer {
     }
 }
 
-@media screen and (max-width: 665px) {
+@media screen and (max-width: 855px) {
     .menu_burger_container {
         display: flex;
     }
