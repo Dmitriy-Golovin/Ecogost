@@ -24,6 +24,14 @@ use App\Models\ProductParameterModel;
     </div>
     <div class="product_list_container">
 
+        <?php if (empty($productListData)) : ?>
+
+            <div class="empty_product_list">
+                В данной категории товары временно отсутствуют.
+            </div>
+
+        <?php endif ?>
+
         <?php foreach ($productListData as $item) : ?>
 
             <div class="product_preview_item">
@@ -39,7 +47,7 @@ use App\Models\ProductParameterModel;
                         <p class="product_parameter">
                             <b>
                                 Вес: <?= $item->weight . ' ' . ProductParameterModel::measureWeightList()[$item->weight_measure] ?>
-                            </b>
+                            </b>sdfgdfgdbfgnsfghsgfbsgfbfdbfd
                         </p>
 
                     <?php endif ?>
@@ -59,20 +67,39 @@ use App\Models\ProductParameterModel;
                     <!-- <a href="/product/<?= $item->product_id ?>">
                         <span class="more_info_but">Подробнее</span>
                     </a> -->
-                    <a href="https://wa.me/4957777777">
+                    <div class="buy_container">
+                        <div class="buy_messenger_container not_active">
+                            <div>
+								<a href="https://wa.me/4957777777"><img src="/img/w_app.png"></a>
+							</div>
+                            <div>
+								<a href="https://telegram.me/sevicNostra"><img src="/img/telegram.png"></a>
+							</div>
+                        </div>
+                    <!-- <a href="https://wa.me/4957777777"> -->
                         <span class="buy_but">Купить</span>
-                    </a>
+                    <!-- </a> -->
+                    </div>
                 </div>
             </div>
 
         <?php endforeach ?>
 
     </div>
+
+    <div class="modal product_image_full">
+        <div class="modal_box">
+            <span class="modal_image_close">
+                <img src="/img/close_slide_modal_black.png">
+            </span>
+            <img class="image_full" src="">
+        </div>
+    </div>
     
 <?= $this->endSection() ?>
 
 <?= $this->section('script') ?>
 
-    
+    <?= script_tag('/js/front/category/main.js'); ?>
 
 <?= $this->endSection() ?>

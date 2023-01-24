@@ -36,7 +36,7 @@ helper('html');
 								<a href="https://wa.me/4957777777"><img src="/img/w_app.png"></a>
 							</div>
 							<div>
-								<a href="https://telegram.me/sevicNostra"><img src="/img/telegram.png"></a>
+								<a href="https://telegram.me/<?= getenv('telegram.contact') ?>"><img src="/img/telegram.png"></a>
 							</div>
 							<div>
 								<a href="viber://chat?number=%2B4957777777"><img src="/img/viber.png"></a>
@@ -47,7 +47,7 @@ helper('html');
 							<div>+7 917 715 05 13</div>
 						</div>
 						<div class="c_email">
-							<div>email_adress@gmail.ru</div>
+							<a href="mailto:<?= getenv('email.contact') ?>"><?= getenv('email.contact') ?></a>
 						</div>
 					</div>
 				</div>

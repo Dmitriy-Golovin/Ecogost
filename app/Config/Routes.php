@@ -46,9 +46,21 @@ $routes->group('/', ['namespace' => 'App\Controllers\front'], static function ($
 
     $routes->get('category/(:num)', 'CategoryController::index/$1');
 
-    // bulh purchase
+    // bulk purchase
 
     $routes->match(['get', 'post'], 'bulk-purchase', 'BulkPurchaseController::index');
+
+    // contacts
+
+    $routes->get('contacts', 'ContactController::index');
+
+    // payment and delivery
+
+    $routes->get('payment-and-delivery', 'PaymentDeliveryInfoController::index');
+
+    // about company
+
+    $routes->get('about-company', 'AboutCompanyController::index');
 
     // get file
 

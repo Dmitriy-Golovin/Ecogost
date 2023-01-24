@@ -33,7 +33,9 @@
                 <label for="city">Город</label>
                 <input type="text" class="bulk_purchase_field" id="city" name="city" required>
                 <input type="button" class="button_submit" value="Отправить">
-                <span class="note_form"></span>
+                <span class="note_form">
+                    *Нажимая кнопку "Отправить", Вы подтверждаете согласие на обработку персональных данных
+                </span>
             </fieldset>
         </form>
     </div>
