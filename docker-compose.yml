@@ -7,7 +7,7 @@ services:
       - ./volumes/etc/nginx/sites-enabled:/etc/nginx/sites-enabled:ro #Конфигурация площадок.
       - .:/var/www/c_project.loc #Домашняя директория
     ports:
-      - "8081:80"
+      - "80:80"
     links:
       - php
     networks:
@@ -24,7 +24,7 @@ services:
       - ./volumes/etc/php-fpm8.1/php.ini:/usr/local/etc/php/conf.d/php.ini:ro #Конфигурация php для php-fpm
       - /var/log/php:/var/log/php #log файлы
       - .:/var/www/c_project.loc #Домашняя директория
-    # command: /bin/chmod 777 /var/www/c_project.loc/writable/uploads
+    command: /bin/chmod 777 /var/www/c_project.loc/writable/uploads
     cap_add:
       - SYS_NICE
       - DAC_READ_SEARCH
@@ -35,7 +35,7 @@ services:
   mysql:
     image: mysql:8
     ports:
-      - "3310:3306"
+      - "3306:3306"
     volumes:
       - ./mysqldata:/var/lib/mysql #Директория БД.
       - /var/log/mysql:/var/log/mysql #log файл
@@ -44,7 +44,7 @@ services:
       MYSQL_ROOT_PASSWORD: qwerty
       MYSQL_PASSWORD: qwertyQIdxv7
       MYSQL_USER: ecogost_admin
-    # command: sh -c 'mysql -uroot -pqwerty -Q "SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))"'
+    command: sh -c 'mysql -uroot -pqwerty -Q "SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))"'
     restart: always
     networks:
       - backend
