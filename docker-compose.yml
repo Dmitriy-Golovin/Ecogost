@@ -23,7 +23,7 @@ services:
     volumes:
       - ./volumes/etc/php-fpm8.1/php.ini:/usr/local/etc/php/conf.d/php.ini:ro #Конфигурация php для php-fpm
       - /var/log/php:/var/log/php #log файлы
-      - .:/var/www/c_project.loc #Домашняя директория
+      - .:/var/www/ecosbor.ru #Домашняя директория
     command: /bin/chmod 777 /var/www/ecosbor.ru/writable/uploads
     cap_add:
       - SYS_NICE
