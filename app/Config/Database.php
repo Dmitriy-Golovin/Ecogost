@@ -31,10 +31,10 @@ class Database extends Config
      * @var array
      */
     public $default = [
-        'DSN'      => 'MySQLi://root:qwerty@mysql/ecogost_db?charset=utf8mb4&DBCollat=utf88mb4_general_ci',
+        'DSN'      => 'MySQLi://root:ecosbor20a3@mysql/ecogost_db?charset=utf8mb4&DBCollat=utf88mb4_general_ci',
         'hostname' => 'mysql',
         'username' => 'root',
-        'password' => 'qwerty',
+        'password' => 'ecosbor20a3',
         'database' => 'ecogost_db',
         'DBDriver' => 'MySQLi',
         'DBPrefix' => '',
