@@ -31,7 +31,7 @@ class Database extends Config
      * @var array
      */
     public $default = [
-        'DSN'      => 'MySQLi://root:ecosbor20a3@mysql/ecogost_db?charset=utf8mb4&DBCollat=utf88mb4_general_ci',
+        'DSN'      => 'MySQLi://root:ecosbor20a3@mysql/ecogost_db?charset=utf8mb4&DBCollat=utf8mb4_general_ci',
         'hostname' => 'mysql',
         'username' => 'root',
         'password' => 'ecosbor20a3',
