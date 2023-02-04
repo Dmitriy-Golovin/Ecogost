@@ -25,7 +25,7 @@ class CreateProductParameterTable extends Migration
             ],
             'value' => [
                 'type' => 'DOUBLE',
-                'constraint' => 11,
+                // 'constraint' => 11,
             ],
             'measure_unit' => [
                 'type' => 'TINYINT',
