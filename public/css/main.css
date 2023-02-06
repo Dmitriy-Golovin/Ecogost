@@ -441,7 +441,7 @@ footer {
     cursor: pointer;
 }
 
-.category_title, .product_title, .product_parameter {
+.category_title, .product_title, .product_parameter, .product_price, .product_stock {
 	padding: 3px 5px;
     font-size: 14pt;
     color: #000;
