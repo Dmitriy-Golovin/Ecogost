@@ -47,7 +47,7 @@ use App\Models\ProductParameterModel;
                         <p class="product_parameter">
                             <b>
                                 Вес: <?= $item->weight . ' ' . ProductParameterModel::measureWeightList()[$item->weight_measure] ?>
-                            </b>sdfgdfgdbfgnsfghsgfbsgfbfdbfd
+                            </b>
                         </p>
 
                     <?php endif ?>
@@ -63,6 +63,8 @@ use App\Models\ProductParameterModel;
                     <?php endif ?>
 
                 </div>
+                <p class="product_price"><b>Цена: <?= $item->price ?></b></p>
+                <p class="product_stock"><b>Количество на складе: <?= $item->stock ?></b></p>
                 <div class="item_preview_but_container">
                     <!-- <a href="/product/<?= $item->product_id ?>">
                         <span class="more_info_but">Подробнее</span>
