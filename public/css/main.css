@@ -832,6 +832,12 @@ footer {
     }
 }
 
+@media screen and (max-width: 510px) {
+    .login_container {
+        width: calc(100% - 30px);
+    }
+}
+
 @media screen and (max-width: 415px) {
     .payment_delivery_container > ul {
         padding-left: 20px;
