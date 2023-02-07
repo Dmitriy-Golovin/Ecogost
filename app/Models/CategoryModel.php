@@ -194,6 +194,7 @@ class CategoryModel extends Model
                 and fileTable.related_item = "' . FileModel::RELATED_ITEM_PRODUCT . '" 
                 and fileTable.importance_type = ' . FileModel::IMPORTANCE_TYPE_MAIN)
             ->where($productModel::table() . '.category_id', $categoryId)
+            ->where($productModel::table() . '.status', $productModel::STATUS_ACTIVE)
             ->get();
 
         foreach ($query->getResultObject() as $item) {
