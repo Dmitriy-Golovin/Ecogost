@@ -29,7 +29,7 @@
                 <label for="name">Имя</label>
                 <input type="text" class="bulk_purchase_field" id="name" name="name" required>
                 <label for="phone">Телефон</label>
-                <input type="tel" class="bulk_purchase_field" id="phone" name="phone" placeholder="+8 888-888-8888" pattern="\+[0-9]{1} [0-9]{3}-[0-9]{3}-[0-9]{4}" required>
+                <input type="tel" class="bulk_purchase_field" id="phone" name="phone" placeholder="+88888888888" pattern="\+[0-9]{1} [0-9]{3}-[0-9]{3}-[0-9]{4}" required>
                 <label for="city">Город</label>
                 <input type="text" class="bulk_purchase_field" id="city" name="city" required>
                 <input type="button" class="button_submit" value="Отправить">

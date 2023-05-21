@@ -13,7 +13,7 @@ class BulkPurchaseSaveForm extends BaseForm
 
     protected $validationRules = [
         'name' => 'required|string',
-        'phone' => 'required|string|regex_match[/^\+[0-9]{1} [0-9]{3}-[0-9]{3}-[0-9]{4}$/]',
+        'phone' => 'required|string|regex_match[/^\+[0-9]{11}$/]',
         'city' => 'required|string',
     ];
 
@@ -23,7 +23,7 @@ class BulkPurchaseSaveForm extends BaseForm
         ],
         'phone' => [
             'required' => 'Телефон - поле обязательно для заполнения',
-            'regex_match' => 'Телефон должен быть в формате: +8 888-888-8888',
+            'regex_match' => 'Телефон должен быть в формате: +88888888888',
         ],
         'city' => [
             'required' => 'Город - поле обязательно для заполнения',

@@ -20,7 +20,7 @@ class MailComponent
                         <p>Город: ' . $data['city'] . '</p>
 					  </body>
 					</html>';
-		$email->setSubject($data['name'] . 'оптовая заявка');
+		$email->setSubject($data['name'] . ' оптовая заявка');
 		$email->setMessage($message);
 
 		return $email->send();
