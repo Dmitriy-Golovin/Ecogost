@@ -213,6 +213,7 @@ footer {
 	flex-direction: column;
 	width: 100%;
 	padding: 10px 0;
+    flex: 1 0 auto;
 }
 
 .list_title {
