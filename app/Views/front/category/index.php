@@ -38,7 +38,7 @@ use App\Models\ProductParameterModel;
                 <div class="product_img_container">
                     <img src="<?= $item->url ?>" alt="<?= $item->title ?>">
                 </div>
-                <p class="category_title"><b><?= $category->title ?></b></p>
+                <!-- <p class="category_title"><b><?= $category->title ?></b></p> -->
                 <p class="product_title"><b><?= $item->title ?></b></p>
                 <div class="product_parameter_container">
 
@@ -63,7 +63,7 @@ use App\Models\ProductParameterModel;
                     <?php endif ?>
 
                 </div>
-                <p class="product_price"><b>Цена: <?= $item->price ?></b></p>
+                <p class="product_price"><b>Цена: <?= $item->price ?> руб.</b></p>
                 <p class="product_stock"><b>Количество на складе: <?= $item->stock ?></b></p>
                 <div class="item_preview_but_container">
                     <a href="/product/<?= $item->product_id ?>">

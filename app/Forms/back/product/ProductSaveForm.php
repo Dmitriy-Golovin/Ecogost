@@ -34,7 +34,7 @@ class ProductSaveForm extends BaseForm
         'product_id' => 'permit_empty|integer',
         'category_id' => 'required|integer',
         'title' => 'required|string',
-        'description' => 'required|string',
+        'description' => 'string',
         'file' => 'permit_empty|uploaded[file]|max_size[file,5000]|is_image[file]|ext_in[file,png,jpeg,jpg]|mime_in[file,image/png,image/jpg,image/jpeg]',
         'delete_file' => 'required|integer|in_list[0,1]',
         'price' => 'required|numeric|regex_match[/^((\d{1,6})|(\d{1,6}\.[0-9]{1,2}))$/]',
