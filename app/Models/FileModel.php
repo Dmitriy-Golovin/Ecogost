@@ -7,7 +7,6 @@ use CodeIgniter\Model;
 class FileModel extends Model
 {
     const TYPE_IMAGE = 1;
-
 	const TYPE_IMAGE_URL_LABEL = 'img';
 	
 	const IMPORTANCE_TYPE_MAIN = 1;
@@ -40,7 +39,6 @@ class FileModel extends Model
         'url',
         'mime_type',
         'original_name',
-        '',
     ];
 
     // Dates

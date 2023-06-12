@@ -33,13 +33,13 @@ helper('html');
 					<div class="contact_container">
 						<div class="c_messenger">
 							<div>
-								<a href="https://wa.me/4957777777"><img src="/img/w_app.png"></a>
+								<a href="https://wa.me/9177150513"><img src="/img/w_app.png"></a>
 							</div>
 							<div>
-								<a href="https://telegram.me/<?= getenv('telegram.contact') ?>"><img src="/img/telegram.png"></a>
+								<a href="https://telegram.me/merik_013<?= getenv('telegram.contact') ?>"><img src="/img/telegram.png"></a>
 							</div>
 							<div>
-								<a href="viber://chat?number=%2B4957777777"><img src="/img/viber.png"></a>
+								<a href="viber://chat?number=%2B9177150513"><img src="/img/viber.png"></a>
 							</div>
 						</div>
 						<div class="c_telephone">

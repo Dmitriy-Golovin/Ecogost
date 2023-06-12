@@ -364,7 +364,7 @@ footer {
     100% {
         transform: translate(var(--slider-transform-translate));
     }
-  }
+}
 
 .image_slider_container {
     position: relative;
@@ -467,7 +467,7 @@ footer {
 
 .item_preview_but_container {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
     margin: auto 5px 5px 5px;
     padding-top: 5px;

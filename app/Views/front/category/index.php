@@ -66,21 +66,19 @@ use App\Models\ProductParameterModel;
                 <p class="product_price"><b>Цена: <?= $item->price ?></b></p>
                 <p class="product_stock"><b>Количество на складе: <?= $item->stock ?></b></p>
                 <div class="item_preview_but_container">
-                    <!-- <a href="/product/<?= $item->product_id ?>">
+                    <a href="/product/<?= $item->product_id ?>">
                         <span class="more_info_but">Подробнее</span>
-                    </a> -->
+                    </a>
                     <div class="buy_container">
                         <div class="buy_messenger_container not_active">
                             <div>
-								<a href="https://wa.me/4957777777"><img src="/img/w_app.png"></a>
+								<a href="https://wa.me/9177150513"><img src="/img/w_app.png"></a>
 							</div>
                             <div>
-								<a href="https://telegram.me/sevicNostra"><img src="/img/telegram.png"></a>
+								<a href="https://telegram.me/merik_013"><img src="/img/telegram.png"></a>
 							</div>
                         </div>
-                    <!-- <a href="https://wa.me/4957777777"> -->
                         <span class="buy_but">Купить</span>
-                    <!-- </a> -->
                     </div>
                 </div>
             </div>
