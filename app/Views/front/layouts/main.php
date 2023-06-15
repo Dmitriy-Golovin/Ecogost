@@ -36,7 +36,7 @@ helper('html');
 								<a href="https://wa.me/9177150513"><img src="/img/w_app.png"></a>
 							</div>
 							<div>
-								<a href="https://telegram.me/merik_013<?= getenv('telegram.contact') ?>"><img src="/img/telegram.png"></a>
+								<a href="https://telegram.me/<?= getenv('telegram.contact') ?>"><img src="/img/telegram.png"></a>
 							</div>
 							<div>
 								<a href="viber://chat?number=%2B9177150513"><img src="/img/viber.png"></a>
