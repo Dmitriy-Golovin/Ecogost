@@ -1,2 +1,7 @@
-User-agent: *
-Disallow: 
+User-agent: Yandex
+Disallow: /admin/*
+Allow: /category/*
+
+User-agent: Googlebot
+Disallow: /admin/*
+Allow: /category/*
