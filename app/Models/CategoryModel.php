@@ -200,6 +200,7 @@ class CategoryModel extends Model
         foreach ($query->getResultObject() as $item) {
             $item = $productModel->getProductParameterList($item);
             $item->url = FileModel::preparePathToOpenFile($item->url, $item->fileType);
+            $item->price = rtrim(rtrim(number_format($item->price, 2, ',', ''), '\0'), '\,');
             $result[] = $item;
         }
 

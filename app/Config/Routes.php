@@ -46,6 +46,10 @@ $routes->group('/', ['namespace' => 'App\Controllers\front'], static function ($
 
     $routes->get('category/(:num)', 'CategoryController::index/$1');
 
+    // ptoduct
+
+    $routes->get('product/(:num)', 'ProductController::index/$1');
+
     // bulk purchase
 
     $routes->match(['get', 'post'], 'bulk-purchase', 'BulkPurchaseController::index');

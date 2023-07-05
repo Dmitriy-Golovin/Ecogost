@@ -90,7 +90,7 @@ class ProductModel extends Model
         ];
     }
 
-    public function getProductData($productId)
+    public function getProductData(int $productId)
     {
         $product = $this
             ->select(ProductModel::table() . '.*')
@@ -121,6 +121,8 @@ class ProductModel extends Model
             }
         }
 
+        $product->price = rtrim(rtrim(number_format($product->price, 2, ',', ''), '\0'), '\,');
+
         return $product;
     }
 
@@ -146,7 +148,7 @@ class ProductModel extends Model
         return $product;
     }
 
-    public function getSecondaryFileList($id)
+    public function getSecondaryFileList(int $id)
     {
         $result = [];
         $fileModel = new FileModel();
